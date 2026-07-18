@@ -20,7 +20,21 @@
       "Bash(powershell -Command \"Get-Process -Id 5152 -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,Path,StartTime\")",
       "Bash(powershell -Command \"Stop-Process -Id 5152 -Force\")",
       "Bash(powershell -Command \"Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue\")",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git checkout *)",
+      "Bash(gh auth *)",
+      "Bash(gh --version)",
+      "Bash(find /c/Users/yavuz/AppData/Local/Temp/claude -newer /c/Users/yavuz/Desktop/yavuzsarac/projects/claude_code/package.json -iname \"*.png\" -o -newer /c/Users/yavuz/Desktop/yavuzsarac/projects/claude_code/package.json -iname \"*.jpg\" -o -newer /c/Users/yavuz/Desktop/yavuzsarac/projects/claude_code/package.json -iname \"*.jpeg\" 2>/dev/null | head -20)",
+      "Bash(powershell -Command 'Get-ChildItem -Path '\\\\''C:\\\\Users\\\\yavuz\\\\Pictures'\\\\'','\\\\''C:\\\\Users\\\\yavuz\\\\Downloads'\\\\'','\\\\''C:\\\\Users\\\\yavuz\\\\Desktop'\\\\'' -Recurse -Include *.png,*.jpg,*.jpeg -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt \\(Get-Date\\).AddMinutes\\(-30\\) } | Select-Object FullName, LastWriteTime')",
+      "Bash(ls -la \"/c/Users/yavuz/Desktop/\" | grep -i -E \"hermes|tommy\")",
+      "Bash(cp \"/c/Users/yavuz/Desktop/04BEATUP-HERMES-01-kjbv-superJumbo.jpg\" \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\public\\\\secim-cantalar.jpg\")",
+      "Bash(cp \"/c/Users/yavuz/Desktop/39_tommy_hilfiger_jun_plp_0608_visual_filter_1_liverpool.jpg\" \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\public\\\\secim-erkek-giyim.jpg\")",
+      "Bash(mkdir -p \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\src\\\\app\\\\\\(shop\\)\\\\erkek-giyim\")",
+      "Bash(cp \"page.tsx\" \"erkek-giyim/page.tsx\")",
+      "Bash(git ls-remote *)",
+      "Bash(git check-ignore *)",
+      "Bash(echo \"exit: $?\")"
     ]
   }
 }

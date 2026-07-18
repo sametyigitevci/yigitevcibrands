@@ -57,7 +57,7 @@ export default function CategoryMenu({ categories }: { categories: Category[] })
               </p>
               <nav className="mt-8 flex flex-col gap-1">
                 <Link
-                  href="/"
+                  href="/erkek-giyim"
                   onClick={() => setOpen(false)}
                   className="group flex items-center justify-between border-b border-white/5 py-4 text-lg text-cream/90 transition-colors hover:text-gold-300"
                 >

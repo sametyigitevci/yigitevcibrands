@@ -31,11 +31,11 @@ export default async function AdminProductsPage() {
         </div>
       )}
 
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-serif-display text-2xl tracking-wide text-cream">Ürünler</h1>
         <Link
           href="/admin/urun/yeni"
-          className="rounded-md bg-gold-500 px-5 py-2.5 text-sm uppercase tracking-wider text-navy-950 transition-colors hover:bg-gold-600"
+          className="whitespace-nowrap rounded-md bg-gold-500 px-5 py-2.5 text-sm uppercase tracking-wider text-navy-950 transition-colors hover:bg-gold-600"
         >
           + Kıyafet Ekle
         </Link>
