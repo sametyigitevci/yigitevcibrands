@@ -2,7 +2,25 @@
   "permissions": {
     "allow": [
       "Bash(npm -v)",
-      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --app --eslint --src-dir --import-alias \"@/*\" --no-turbopack --use-npm)"
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --app --eslint --src-dir --import-alias \"@/*\" --no-turbopack --use-npm)",
+      "Bash(npm install *)",
+      "Bash(mkdir -p \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\supabase\" \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\src\\\\lib\\\\supabase\" \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\src\\\\components\\\\admin\" \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\src\\\\app\\\\kategori\\\\[slug]\" \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\src\\\\app\\\\urun\\\\[slug]\" \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\src\\\\app\\\\admin\\\\login\" \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\src\\\\app\\\\admin\\\\urun\\\\yeni\" \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\src\\\\app\\\\admin\\\\urun\\\\[id]\\\\duzenle\")",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/@supabase/ssr/package.json'\\).version\\)\")",
+      "Bash(node -e \"console.log\\('react', require\\('./node_modules/react/package.json'\\).version\\); console.log\\('next', require\\('./node_modules/next/package.json'\\).version\\)\")",
+      "Bash(cd \"C:\\\\Users\\\\yavuz\\\\Desktop\\\\yavuzsarac\\\\projects\\\\claude_code\\\\src\\\\app\\\\admin\" && mkdir -p \"\\(protected\\)/urun/yeni\" \"\\(protected\\)/urun/[id]/duzenle\" && rm -rf urun && ls -la && echo \"---protected---\" && find \"\\(protected\\)\" -type d)",
+      "Bash(npx tsc *)",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/@supabase/supabase-js/package.json'\\).version\\)\")",
+      "Bash(xargs grep -l \"GenericTable\")",
+      "Bash(xargs grep -ln \"GenericTable\")",
+      "Bash(rm -rf .next)",
+      "Bash(npm run *)",
+      "Bash(npx --yes @next/codemod@canary middleware-to-proxy .)",
+      "Bash(npx eslint *)",
+      "Bash(npm uninstall *)",
+      "Bash(powershell -Command \"Get-Process -Id 5152 -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,Path,StartTime\")",
+      "Bash(powershell -Command \"Stop-Process -Id 5152 -Force\")",
+      "Bash(powershell -Command \"Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue\")",
+      "Bash(git add *)"
     ]
   }
 }

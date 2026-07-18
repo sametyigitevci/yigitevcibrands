@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yiğit Evci Brand's
 
-## Getting Started
+Next.js (App Router) + Supabase ile geliştirilmiş erkek giyim butiği sitesi. Admin panelinden
+eklenen ürünler, fotoğraflar ve stok durumu **canlı sitede yeniden deploy etmeye gerek kalmadan**
+anında görünür — çünkü tüm veri Supabase (Postgres + Storage) üzerinde tutulur.
 
-First, run the development server:
+## 1. Supabase Projesi Kurulumu
+
+1. [supabase.com](https://supabase.com) üzerinden ücretsiz bir hesap açıp yeni bir proje oluşturun.
+2. Proje oluşunca sol menüden **SQL Editor**'e girin, bu depodaki [`supabase/schema.sql`](supabase/schema.sql)
+   dosyasının tüm içeriğini yapıştırıp **Run** ile çalıştırın. Bu işlem:
+   - `categories`, `products`, `product_images`, `product_sizes` tablolarını oluşturur
+   - Herkesin okuyabildiği güvenlik kurallarını (RLS) ekler
+   - `product-images` adında herkese açık bir Storage bucket'ı oluşturur ve izinlerini ayarlar
+   - Örnek kategorileri (Tişört, Gömlek, Pantolon, Ceket, Çanta, Ayakkabı, Aksesuar) ekler
+3. Sol menüden **Project Settings > API** kısmına girip şu iki değeri kopyalayın:
+   - `Project URL`
+   - `anon public` anahtarı
+   - `service_role` gizli anahtarı (ürün ekleme/düzenleme/silme için gerekir — **kimseyle paylaşmayın**)
+
+Admin girişi Supabase'in kendi kullanıcı sistemini kullanmaz — e-posta ve şifreyi doğrudan siz
+belirlersiniz (bkz. aşağıdaki ortam değişkenleri). Bu yüzden Supabase Dashboard'da ayrıca bir
+kullanıcı oluşturmanıza gerek yoktur.
+
+## 2. Ortam Değişkenleri
+
+`.env.local.example` dosyasını `.env.local` olarak kopyalayıp değerleri girin:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```
+NEXT_PUBLIC_SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOi...
+SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOi...
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+ADMIN_EMAIL=magaza@yigitevci.com
+ADMIN_PASSWORD=guclu-bir-sifre-belirleyin
+ADMIN_SESSION_SECRET=rastgele-ve-uzun-bir-metin
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `ADMIN_EMAIL` / `ADMIN_PASSWORD`: `/admin/login` sayfasından giriş yaparken kullanılacak bilgiler
+  — istediğiniz değerleri yazabilirsiniz, Supabase ile bir ilgisi yoktur.
+- `ADMIN_SESSION_SECRET`: giriş oturumunu imzalamak için kullanılan gizli bir metin. Rastgele,
+  tahmin edilemez bir değer olmalı (örn. `openssl rand -hex 32` ile üretebilirsiniz).
 
-## Learn More
+Bu değerler girilmeden site, örnek (mock) verilerle çalışır — arayüzü görebilirsiniz ama admin
+girişi ve ürün ekleme/düzenleme/silme yapılamaz.
 
-To learn more about Next.js, take a look at the following resources:
+## 3. Yerel Geliştirme
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+[http://localhost:3000](http://localhost:3000) adresini açın. Admin girişine, ana sayfadaki
+hamburger menüsünü açıp panelin en altındaki küçük **"Giriş Yap"** yazısından ulaşabilirsiniz
+(bilerek göze çarpmayacak şekilde tasarlandı — normal ziyaretçiler için anlamsız bir link, sadece
+sizin bildiğiniz bir giriş kapısı).
 
-## Deploy on Vercel
+## 4. Vercel'e Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Bu projeyi bir GitHub reposuna push edin.
+2. [vercel.com](https://vercel.com) üzerinden "New Project" ile bu repoyu içe aktarın.
+3. **Environment Variables** kısmına yukarıdaki tüm değişkenleri ekleyin (`NEXT_PUBLIC_SUPABASE_URL`,
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`,
+   `ADMIN_SESSION_SECRET`).
+4. Deploy edin. Satın aldığınız domain'i Vercel proje ayarlarından **Domains** kısmına ekleyip
+   DNS kayıtlarını Vercel'in verdiği şekilde güncelleyin.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Bundan sonra admin panelinden yapılan her değişiklik (ürün ekleme, fotoğraf yükleme, stok
+işaretleme) **siteye anında yansır** — tekrar GitHub'a push ya da yeniden deploy gerekmez.
+
+## Nasıl Kullanılır (Mağaza Sahibi için)
+
+- **Giriş yapmak:** Ana sayfada sağ üstteki menüye (☰) tıklayın, panelin en altındaki küçük
+  "Giriş Yap" yazısına basın, `.env.local`'da belirlediğiniz e-posta ve şifreyle giriş yapın.
+- **Ürün eklemek:** Girişten sonra "+ Kıyafet Ekle" → isim, kategori, fiyat, satın alma linki
+  (WhatsApp/ödeme linki), tanıtım yazısı, bedenler ve fotoğrafları girip Kaydet'e basın.
+- **Stok durumu:** Her beden satırındaki "Mevcut" kutusunun işaretini kaldırırsanız, o beden ürün
+  sayfasında üstü çizili olarak görünür ve tükendiğini belirtir.
+- **Satın Al butonu:** Ürün sayfasındaki "Satın Al" butonu, o ürün için girdiğiniz linke (örn.
+  WhatsApp sipariş linki) yeni sekmede yönlendirir. Site üzerinde gerçek bir ödeme işlemi yapılmaz.
+- **Düzenleme/silme:** `/admin` sayfasındaki ürün listesinden "Düzenle" ya da "Sil" ile işlem
+  yapabilirsiniz.
+
+## Teknik Yapı
+
+- **Next.js 16 (App Router) + TypeScript + Tailwind CSS v4**
+- **Framer Motion** ile scroll-reveal, hamburger menü ve galeri animasyonları
+- **Supabase**: Postgres (ürün verisi, anon key ile herkese açık okuma) + Storage (fotoğraflar)
+- **Admin oturumu**: Supabase Auth kullanılmaz. `/admin/login`, `.env.local`'daki `ADMIN_EMAIL` /
+  `ADMIN_PASSWORD` ile karşılaştırma yapar; başarılı girişte imzalı (HMAC), süresi dolan bir
+  `httpOnly` çerez oluşturur. Ürün ekleme/düzenleme/silme işlemleri bu çerez doğrulandıktan sonra
+  `SUPABASE_SERVICE_ROLE_KEY` ile (RLS'i bypass ederek) yapılır — bu anahtar hiçbir zaman
+  client'a gönderilmez.
+- Route yapısı:
+  - `/` — ana sayfa, tüm ürünler
+  - `/kategori/[slug]` — kategoriye göre filtrelenmiş ürünler
+  - `/urun/[slug]` — ürün detay sayfası
+  - `/admin/login` — admin girişi (hamburger menüsündeki gizli linkten ulaşılır)
+  - `/admin` — ürün listesi, `/admin/urun/yeni` — ürün ekleme, `/admin/urun/[id]/duzenle` — düzenleme
+- `supabase/schema.sql` — veritabanı şeması ve güvenlik kuralları (tek seferlik kurulum dosyası)
